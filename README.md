@@ -25,5 +25,5 @@ A clean, distraction-free personal study checklist web application built with **
 - Practiced structuring a front-end web app across `index.html`, `style.css`, and `script.js`.
 - Implemented client-side persistence with `localStorage` so user data survives page reloads.
 - Fixed file-path and deployment issues while publishing live on GitHub Pages.
--<img width="1344" height="756" alt="WhatsApp Image 2026-12-08 at 11 36 44 PM" src="https://github.com/user-attachments/assets/81dae021-982e-4a72-869a-de8b794fcd75" />
+
 <img width="1344" height="756" alt="WhatsApp Image 2026-12-08 at 11 36 44 PM" src="https://github.com/user-attachments/assets/bb6c99f7-da07-4dc4-a2ae-29ae18b8f8f2" />
