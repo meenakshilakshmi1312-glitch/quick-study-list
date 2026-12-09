@@ -1,27 +1,58 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Quick Study Checklist</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>✨ My Aesthetic Study Checklist</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
-
 <body>
-    <main class="card">
-        <h1>My Study Checklist</h1>
-        <p class="hint">Click a topic to mark it done</p>
+  <div class="app-wrapper">
+    <header class="header">
+      <h1>✨ My Study Checklist</h1>
+      <p class="subtitle">Organize subjects, check off bullet topics & watch your progress bloom 🌱</p>
+    </header>
 
-        <div class="row">
-            <input id="topicInput" type="text" placeholder="Type a study topic..." />
-            <button id="addBtn" type="button">Add</button>
-        </div>
+    <!-- Progress Graph Section -->
+    <section class="progress-card">
+      <div class="progress-top">
+        <span class="progress-label">📊 Overall Study Progress</span>
+        <span id="progress-percent" class="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <p id="progress-status" class="progress-status">✨ Add a subject and bullet topics to begin!</p>
+    </section>
 
-        <ul id="topicList"></ul>
-    </main>
+    <!-- Add Subject (Subheading) -->
+    <section class="input-section">
+      <div class="input-row">
+        <select id="subject-emoji" aria-label="Choose subject emoji">
+          <option value="📚">📚</option>
+          <option value="🧪">🧪</option>
+          <option value="📐">📐</option>
+          <option value="⚛️">⚛️</option>
+          <option value="💻">💻</option>
+          <option value="🧠">🧠</option>
+          <option value="📝">📝</option>
+        </select>
+        <input
+          type="text"
+          id="subject-input"
+          placeholder="New Subject / Subheading (e.g., Chemistry)..."
+        />
+        <button id="add-subject-btn" type="button">+ Subject</button>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- Subjects & Bullet Topics Container -->
+    <main id="subjects-container" class="subjects-container"></main>
+  </div>
+
+  <script src="script.js"></script>
 </body>
-
 </html>
