@@ -1,26 +1,40 @@
 const subjectInput = document.getElementById("subject-input");
 const subjectEmoji = document.getElementById("subject-emoji");
+const subheadingInput = document.getElementById("subheading-input");
+const moduleSelect = document.getElementById("module-select");
+const customModuleInput = document.getElementById("custom-module-input");
 const addSubjectBtn = document.getElementById("add-subject-btn");
 const subjectsContainer = document.getElementById("subjects-container");
 const progressFill = document.getElementById("progress-fill");
 const progressPercent = document.getElementById("progress-percent");
 const progressStatus = document.getElementById("progress-status");
 
-// Load saved subjects or start with a sample aesthetic setup
-let studyData = JSON.parse(localStorage.getItem("aestheticStudyChecklist")) || [
+let studyData = JSON.parse(localStorage.getItem("aestheticStudyChecklistV2")) || [
   {
     id: Date.now(),
     emoji: "🧪",
     title: "Chemistry",
+    subheading: "Physical & Solutions",
+    module: "Module 1",
     topics: [
-      { id: Date.now() + 1, text: "Organic reaction mechanisms", done: true },
-      { id: Date.now() + 2, text: "Chemical bonding revision", done: false }
+      { id: Date.now() + 1, text: "Reverse osmosis", done: true },
+      { id: Date.now() + 2, text: "Raoult's law & colligative properties", done: false }
     ]
   }
 ];
 
+moduleSelect.addEventListener("change", () => {
+  if (moduleSelect.value === "Custom") {
+    customModuleInput.classList.remove("hidden");
+    customModuleInput.focus();
+  } else {
+    customModuleInput.classList.add("hidden");
+    customModuleInput.value = "";
+  }
+});
+
 function saveData() {
-  localStorage.setItem("aestheticStudyChecklist", JSON.stringify(studyData));
+  localStorage.setItem("aestheticStudyChecklistV2", JSON.stringify(studyData));
 }
 
 function updateProgressGraph() {
@@ -37,7 +51,6 @@ function updateProgressGraph() {
   progressFill.style.width = `${percent}%`;
   progressPercent.textContent = `${percent}%`;
 
-  // Turn graph green when >= 75% completed
   if (percent >= 75) {
     progressFill.classList.add("goal-green");
     progressPercent.classList.add("goal-green");
@@ -47,9 +60,9 @@ function updateProgressGraph() {
   }
 
   if (totalTopics === 0) {
-    progressStatus.textContent = "✨ Add a subject subheading and bullet topics to start tracking!";
+    progressStatus.textContent = "✨ Add a New Subject, Subheading, Module & bullet topics to track!";
   } else if (percent === 100) {
-    progressStatus.textContent = `🎉 Amazing! All ${totalTopics} topics completed!`;
+    progressStatus.textContent = `🎉 Amazing! All ${totalTopics} bullet topics completed!`;
   } else if (percent >= 75) {
     progressStatus.textContent = `💚 Awesome momentum! ${completedTopics}/${totalTopics} done — Graph turned green!`;
   } else {
@@ -57,18 +70,40 @@ function updateProgressGraph() {
   }
 }
 
+function getSelectedModule() {
+  if (moduleSelect.value === "Custom") {
+    return customModuleInput.value.trim() || "Custom Module";
+  }
+  return moduleSelect.value;
+}
+
 function addSubject() {
   const title = subjectInput.value.trim();
-  if (!title) return;
+  const subheading = subheadingInput.value.trim();
+  const moduleName = getSelectedModule();
+
+  if (!title) {
+    subjectInput.focus();
+    return;
+  }
 
   studyData.push({
     id: Date.now(),
     emoji: subjectEmoji.value,
     title,
+    subheading,
+    module: moduleName,
     topics: []
   });
 
   subjectInput.value = "";
+  subheadingInput.value = "";
+  customModuleInput.value = "";
+  if (moduleSelect.value === "Custom") {
+    moduleSelect.value = "Module 1";
+    customModuleInput.classList.add("hidden");
+  }
+
   saveData();
   renderApp();
 }
@@ -130,9 +165,13 @@ function renderApp() {
 
     card.innerHTML = `
       <div class="subject-header">
-        <div class="subject-title">
-          <span>${subject.emoji} ${subject.title}</span>
-          <span class="subject-badge ${isAllDone ? "done" : ""}">${doneCount}/${totalCount}</span>
+        <div>
+          <div class="subject-title">
+            <span>${subject.emoji} ${subject.title}</span>
+            <span class="subject-badge ${isAllDone ? "done" : ""}">${doneCount}/${totalCount}</span>
+          </div>
+          ${subject.subheading ? `<div class="subject-subheading">🏷️ ${subject.subheading}</div>` : ""}
+          <span class="subject-module-tag">🧩 ${subject.module}</span>
         </div>
         <button class="delete-subject-btn" type="button">Remove</button>
       </div>
@@ -143,12 +182,10 @@ function renderApp() {
       <ul class="topic-list"></ul>
     `;
 
-    // Delete subject handler
     card.querySelector(".delete-subject-btn").addEventListener("click", () => {
       deleteSubject(subject.id);
     });
 
-    // Add bullet point handlers
     const topicInput = card.querySelector(".topic-input");
     const addTopicBtn = card.querySelector(".add-topic-btn");
 
@@ -157,7 +194,6 @@ function renderApp() {
       if (e.key === "Enter") addTopic(subject.id, topicInput.value);
     });
 
-    // Render bullet points
     const ul = card.querySelector(".topic-list");
     subject.topics.forEach((topic) => {
       const li = document.createElement("li");
