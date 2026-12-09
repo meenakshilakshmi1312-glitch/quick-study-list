@@ -13,7 +13,7 @@
   <div class="app-wrapper">
     <header class="header">
       <h1>✨ My Study Checklist</h1>
-      <p class="subtitle">Organize subjects, check off bullet topics & watch your progress bloom 🌱</p>
+      <p class="subtitle">Organize subjects, subheadings, modules & bullet topics 🌱</p>
     </header>
 
     <!-- Progress Graph Section -->
@@ -25,31 +25,69 @@
       <div class="progress-track">
         <div id="progress-fill" class="progress-fill"></div>
       </div>
-      <p id="progress-status" class="progress-status">✨ Add a subject and bullet topics to begin!</p>
+      <p id="progress-status" class="progress-status">✨ Add a New Subject, Subheading & Module to begin!</p>
     </section>
 
-    <!-- Add Subject (Subheading) -->
-    <section class="input-section">
-      <div class="input-row">
-        <select id="subject-emoji" aria-label="Choose subject emoji">
-          <option value="📚">📚</option>
-          <option value="🧪">🧪</option>
-          <option value="📐">📐</option>
-          <option value="⚛️">⚛️</option>
-          <option value="💻">💻</option>
-          <option value="🧠">🧠</option>
-          <option value="📝">📝</option>
-        </select>
+    <!-- Stacked Setup: 1. New Subject -> 2. Subheading -> 3. Module -->
+    <section class="setup-panel">
+      <!-- 1. New Subject (Top) -->
+      <div class="field-group">
+        <label for="subject-input" class="field-label">📘 New Subject</label>
+        <div class="input-row">
+          <select id="subject-emoji" aria-label="Choose subject emoji">
+            <option value="📚">📚</option>
+            <option value="🧪">🧪</option>
+            <option value="📐">📐</option>
+            <option value="⚛️">⚛️</option>
+            <option value="💻">💻</option>
+            <option value="🧠">🧠</option>
+            <option value="📝">📝</option>
+          </select>
+          <input
+            type="text"
+            id="subject-input"
+            placeholder="Enter New Subject (e.g., Chemistry)..."
+          />
+        </div>
+      </div>
+
+      <!-- 2. Subheading (Below New Subject) -->
+      <div class="field-group">
+        <label for="subheading-input" class="field-label">🏷️ Subheading</label>
         <input
           type="text"
-          id="subject-input"
-          placeholder="New Subject / Subheading (e.g., Chemistry)..."
+          id="subheading-input"
+          placeholder="Enter Subheading (e.g., Organic / Thermodynamics)..."
         />
-        <button id="add-subject-btn" type="button">+ Subject</button>
       </div>
+
+      <!-- 3. Module Option (Below Subheading) -->
+      <div class="field-group">
+        <label for="module-select" class="field-label">🧩 Module</label>
+        <div class="module-row">
+          <select id="module-select" aria-label="Select Module">
+            <option value="Module 1">🧩 Module 1</option>
+            <option value="Module 2">🧩 Module 2</option>
+            <option value="Module 3">🧩 Module 3</option>
+            <option value="Module 4">🧩 Module 4</option>
+            <option value="Module 5">🧩 Module 5</option>
+            <option value="Custom">✏️ Custom Module...</option>
+          </select>
+          <input
+            type="text"
+            id="custom-module-input"
+            class="hidden"
+            placeholder="Type module name (e.g., Module 6)..."
+          />
+        </div>
+      </div>
+
+      <button id="add-subject-btn" type="button" class="primary-create-btn">
+        + Create Subject Card
+      </button>
     </section>
 
-    <!-- Subjects & Bullet Topics Container -->
+    <!-- Subjects, Subheadings, Modules & Bullet Topics -->
     <main id="subjects-container" class="subjects-container"></main>
   </div>
 
