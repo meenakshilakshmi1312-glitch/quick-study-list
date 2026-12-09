@@ -1,61 +1,196 @@
-const topicInput = document.getElementById("topicInput");
-const addBtn = document.getElementById("addBtn");
-const topicList = document.getElementById("topicList");
+const subjectInput = document.getElementById("subject-input");
+const subjectEmoji = document.getElementById("subject-emoji");
+const addSubjectBtn = document.getElementById("add-subject-btn");
+const subjectsContainer = document.getElementById("subjects-container");
+const progressFill = document.getElementById("progress-fill");
+const progressPercent = document.getElementById("progress-percent");
+const progressStatus = document.getElementById("progress-status");
 
-let topics = JSON.parse(localStorage.getItem("myStudyTopics")) || [];
+// Load saved subjects or start with a sample aesthetic setup
+let studyData = JSON.parse(localStorage.getItem("aestheticStudyChecklist")) || [
+  {
+    id: Date.now(),
+    emoji: "🧪",
+    title: "Chemistry",
+    topics: [
+      { id: Date.now() + 1, text: "Organic reaction mechanisms", done: true },
+      { id: Date.now() + 2, text: "Chemical bonding revision", done: false }
+    ]
+  }
+];
 
-function saveTopics() {
-    localStorage.setItem("myStudyTopics", JSON.stringify(topics));
+function saveData() {
+  localStorage.setItem("aestheticStudyChecklist", JSON.stringify(studyData));
 }
 
-function showTopics() {
-    topicList.innerHTML = "";
+function updateProgressGraph() {
+  let totalTopics = 0;
+  let completedTopics = 0;
 
-    topics.forEach((item, index) => {
-        const li = document.createElement("li");
-        if (item.done) {
-            li.classList.add("done");
-        }
+  studyData.forEach((subject) => {
+    totalTopics += subject.topics.length;
+    completedTopics += subject.topics.filter((t) => t.done).length;
+  });
 
-        const span = document.createElement("span");
-        span.textContent = item.text;
-        span.style.cursor = "pointer";
-        span.addEventListener("click", () => {
-            topics[index].done = !topics[index].done;
-            saveTopics();
-            showTopics();
-        });
+  const percent = totalTopics === 0 ? 0 : Math.round((completedTopics / totalTopics) * 100);
 
-        const delBtn = document.createElement("button");
-        delBtn.textContent = "Delete";
-        delBtn.className = "delete-btn";
-        delBtn.addEventListener("click", () => {
-            topics.splice(index, 1);
-            saveTopics();
-            showTopics();
-        });
+  progressFill.style.width = `${percent}%`;
+  progressPercent.textContent = `${percent}%`;
 
-        li.appendChild(span);
-        li.appendChild(delBtn);
-        topicList.appendChild(li);
+  // Turn graph green when >= 75% completed
+  if (percent >= 75) {
+    progressFill.classList.add("goal-green");
+    progressPercent.classList.add("goal-green");
+  } else {
+    progressFill.classList.remove("goal-green");
+    progressPercent.classList.remove("goal-green");
+  }
+
+  if (totalTopics === 0) {
+    progressStatus.textContent = "✨ Add a subject subheading and bullet topics to start tracking!";
+  } else if (percent === 100) {
+    progressStatus.textContent = `🎉 Amazing! All ${totalTopics} topics completed!`;
+  } else if (percent >= 75) {
+    progressStatus.textContent = `💚 Awesome momentum! ${completedTopics}/${totalTopics} done — Graph turned green!`;
+  } else {
+    progressStatus.textContent = `📖 ${completedTopics} of ${totalTopics} bullet topics completed. Reach 75% to turn the graph green!`;
+  }
+}
+
+function addSubject() {
+  const title = subjectInput.value.trim();
+  if (!title) return;
+
+  studyData.push({
+    id: Date.now(),
+    emoji: subjectEmoji.value,
+    title,
+    topics: []
+  });
+
+  subjectInput.value = "";
+  saveData();
+  renderApp();
+}
+
+function deleteSubject(subjectId) {
+  studyData = studyData.filter((s) => s.id !== subjectId);
+  saveData();
+  renderApp();
+}
+
+function addTopic(subjectId, text) {
+  const cleanText = text.trim();
+  if (!cleanText) return;
+
+  const subject = studyData.find((s) => s.id === subjectId);
+  if (!subject) return;
+
+  subject.topics.push({
+    id: Date.now(),
+    text: cleanText,
+    done: false
+  });
+
+  saveData();
+  renderApp();
+}
+
+function toggleTopic(subjectId, topicId) {
+  const subject = studyData.find((s) => s.id === subjectId);
+  if (!subject) return;
+
+  const topic = subject.topics.find((t) => t.id === topicId);
+  if (topic) {
+    topic.done = !topic.done;
+    saveData();
+    renderApp();
+  }
+}
+
+function deleteTopic(subjectId, topicId) {
+  const subject = studyData.find((s) => s.id === subjectId);
+  if (!subject) return;
+
+  subject.topics = subject.topics.filter((t) => t.id !== topicId);
+  saveData();
+  renderApp();
+}
+
+function renderApp() {
+  subjectsContainer.innerHTML = "";
+
+  studyData.forEach((subject) => {
+    const doneCount = subject.topics.filter((t) => t.done).length;
+    const totalCount = subject.topics.length;
+    const isAllDone = totalCount > 0 && doneCount === totalCount;
+
+    const card = document.createElement("div");
+    card.className = "subject-card";
+
+    card.innerHTML = `
+      <div class="subject-header">
+        <div class="subject-title">
+          <span>${subject.emoji} ${subject.title}</span>
+          <span class="subject-badge ${isAllDone ? "done" : ""}">${doneCount}/${totalCount}</span>
+        </div>
+        <button class="delete-subject-btn" type="button">Remove</button>
+      </div>
+      <div class="topic-input-row">
+        <input type="text" class="topic-input" placeholder="• Add bullet point under ${subject.title}..." />
+        <button class="add-topic-btn" type="button">+ Point</button>
+      </div>
+      <ul class="topic-list"></ul>
+    `;
+
+    // Delete subject handler
+    card.querySelector(".delete-subject-btn").addEventListener("click", () => {
+      deleteSubject(subject.id);
     });
+
+    // Add bullet point handlers
+    const topicInput = card.querySelector(".topic-input");
+    const addTopicBtn = card.querySelector(".add-topic-btn");
+
+    addTopicBtn.addEventListener("click", () => addTopic(subject.id, topicInput.value));
+    topicInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") addTopic(subject.id, topicInput.value);
+    });
+
+    // Render bullet points
+    const ul = card.querySelector(".topic-list");
+    subject.topics.forEach((topic) => {
+      const li = document.createElement("li");
+      li.className = `topic-item ${topic.done ? "completed" : ""}`;
+      li.innerHTML = `
+        <div class="topic-left">
+          <span class="bullet-dot">${topic.done ? "✅" : "•"}</span>
+          <span class="topic-text">${topic.text}</span>
+        </div>
+        <button class="delete-topic-btn" type="button" title="Delete point">✕</button>
+      `;
+
+      li.querySelector(".topic-left").addEventListener("click", () => {
+        toggleTopic(subject.id, topic.id);
+      });
+
+      li.querySelector(".delete-topic-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        deleteTopic(subject.id, topic.id);
+      });
+
+      ul.appendChild(li);
+    });
+
+    subjectsContainer.appendChild(card);
+  });
+
+  updateProgressGraph();
 }
 
-function addTopic() {
-    const text = topicInput.value.trim();
-    if (text === "") return;
-
-    topics.push({ text: text, done: false });
-    topicInput.value = "";
-    saveTopics();
-    showTopics();
-}
-
-addBtn.addEventListener("click", addTopic);
-topicInput.addEventListener("keypress", (event) => {
-    if (event.key === "Enter") {
-        addTopic();
-    }
+addSubjectBtn.addEventListener("click", addSubject);
+subjectInput.addEventListener("keypress", (e) => {
+  if (e.key === "Enter") addSubject();
 });
 
-showTopics();
+renderApp();
