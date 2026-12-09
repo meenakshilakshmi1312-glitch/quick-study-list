@@ -7,25 +7,27 @@
 body {
   font-family: "Poppins", sans-serif;
   min-height: 100vh;
-  background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 25%, #e8dff5 65%, #fce1e4 100%);
-  color: #2d2a3e;
+  background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 50%, #fbc2eb 100%);
+  color: #231f36;
   display: flex;
   justify-content: center;
   padding: 28px 16px 60px;
 }
 
+/* My Study Checklist കാർഡിന്റെ അകത്തെ മുഴുവൻ വെള്ള ഭാഗവും കളർഫുൾ aesthetic ബാക്ക്ഗ്രൗണ്ട് ആക്കുന്നു */
 .app-wrapper {
   width: 100%;
   max-width: 540px;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
-    url("bg.jpg") center / cover no-repeat;
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
+    radial-gradient(circle at 12% 15%, rgba(255, 182, 213, 0.78), transparent 45%),
+    radial-gradient(circle at 88% 20%, rgba(165, 243, 252, 0.78), transparent 45%),
+    radial-gradient(circle at 20% 85%, rgba(253, 230, 138, 0.72), transparent 50%),
+    radial-gradient(circle at 85% 80%, rgba(196, 181, 253, 0.82), transparent 50%),
+    linear-gradient(160deg, #fff1f9 0%, #f3e8ff 48%, #e0f2fe 100%);
+  border: 2px solid rgba(255, 255, 255, 0.85);
   border-radius: 24px;
   padding: 26px 22px;
-  box-shadow: 0 18px 40px rgba(109, 93, 146, 0.14);
+  box-shadow: 0 20px 45px rgba(88, 65, 145, 0.2);
 }
 
 .header {
@@ -36,24 +38,26 @@ body {
 .header h1 {
   font-size: 1.65rem;
   font-weight: 700;
-  color: #3b2f63;
+  color: #2e1f5e;
   letter-spacing: -0.3px;
 }
 
 .subtitle {
   font-size: 0.86rem;
-  color: #6c648b;
+  color: #4f466e;
   margin-top: 4px;
 }
 
 /* Progress Graph Card */
 .progress-card {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-radius: 18px;
   padding: 16px 18px;
   margin-bottom: 18px;
-  border: 1px solid #ede8f7;
-  box-shadow: 0 6px 18px rgba(59, 47, 99, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 20px rgba(76, 56, 130, 0.08);
 }
 
 .progress-top {
@@ -66,13 +70,13 @@ body {
 .progress-label {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #3b2f63;
+  color: #2e1f5e;
 }
 
 .progress-percent {
   font-size: 1rem;
   font-weight: 700;
-  color: #6d5dfc;
+  color: #6d28d9;
   transition: color 0.3s ease;
 }
 
@@ -83,7 +87,7 @@ body {
 .progress-track {
   width: 100%;
   height: 16px;
-  background: #efeaf8;
+  background: rgba(255, 255, 255, 0.8);
   border-radius: 999px;
   overflow: hidden;
   position: relative;
@@ -104,7 +108,7 @@ body {
 
 .progress-status {
   font-size: 0.8rem;
-  color: #6c648b;
+  color: #4f466e;
   margin-top: 8px;
 }
 
@@ -121,8 +125,8 @@ body {
 #subject-emoji {
   padding: 10px;
   border-radius: 12px;
-  border: 1.5px solid #dcd3f2;
-  background: rgba(255, 255, 255, 0.92);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.78);
   font-size: 1.1rem;
   cursor: pointer;
 }
@@ -131,18 +135,19 @@ input[type="text"] {
   flex: 1;
   padding: 11px 14px;
   border-radius: 12px;
-  border: 1.5px solid #dcd3f2;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
   font-family: inherit;
   font-size: 0.9rem;
-  color: #2d2a3e;
-  background: rgba(255, 255, 255, 0.92);
+  color: #231f36;
+  background: rgba(255, 255, 255, 0.78);
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 input[type="text"]:focus {
+  background: rgba(255, 255, 255, 0.95);
   border-color: #8b5cf6;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.14);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.18);
 }
 
 button {
@@ -159,11 +164,12 @@ button:active {
 }
 
 #add-subject-btn {
-  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  background: linear-gradient(135deg, #7c3aed, #ec4899);
   color: #ffffff;
   padding: 0 16px;
   font-size: 0.88rem;
   white-space: nowrap;
+  box-shadow: 0 6px 14px rgba(124, 58, 237, 0.25);
 }
 
 /* Subject Subheading Cards */
@@ -174,11 +180,13 @@ button:active {
 }
 
 .subject-card {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border-radius: 18px;
   padding: 16px;
-  border: 1px solid #ece6f8;
-  box-shadow: 0 6px 16px rgba(59, 47, 99, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 18px rgba(76, 56, 130, 0.07);
 }
 
 .subject-header {
@@ -186,14 +194,14 @@ button:active {
   justify-content: space-between;
   align-items: center;
   padding-bottom: 10px;
-  border-bottom: 1px dashed #e5def5;
+  border-bottom: 1px dashed rgba(109, 40, 217, 0.25);
   margin-bottom: 12px;
 }
 
 .subject-title {
   font-size: 1.05rem;
   font-weight: 700;
-  color: #3b2f63;
+  color: #2e1f5e;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -202,7 +210,7 @@ button:active {
 .subject-badge {
   font-size: 0.74rem;
   font-weight: 600;
-  background: #f3effc;
+  background: rgba(237, 233, 254, 0.9);
   color: #6d28d9;
   padding: 3px 9px;
   border-radius: 999px;
@@ -214,7 +222,7 @@ button:active {
 }
 
 .delete-subject-btn {
-  background: #fee2e2;
+  background: rgba(254, 226, 226, 0.92);
   color: #dc2626;
   padding: 5px 10px;
   font-size: 0.76rem;
@@ -235,8 +243,8 @@ button:active {
 }
 
 .add-topic-btn {
-  background: #ede9fe;
-  color: #5b21b6;
+  background: linear-gradient(135deg, #ddd6fe, #fbcfe8);
+  color: #4c1d95;
   padding: 0 12px;
   font-size: 0.82rem;
   border-radius: 10px;
@@ -255,16 +263,16 @@ button:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(250, 248, 255, 0.95);
+  background: rgba(255, 255, 255, 0.76);
   padding: 9px 12px;
   border-radius: 11px;
-  border: 1px solid #f0ebfa;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   cursor: pointer;
   transition: background 0.2s ease;
 }
 
 .topic-item:hover {
-  background: #f3efff;
+  background: rgba(255, 255, 255, 0.95);
 }
 
 .topic-left {
@@ -272,7 +280,7 @@ button:active {
   align-items: center;
   gap: 9px;
   font-size: 0.88rem;
-  color: #332c4a;
+  color: #231f36;
 }
 
 .bullet-dot {
@@ -280,8 +288,8 @@ button:active {
 }
 
 .topic-item.completed {
-  background: rgba(236, 253, 245, 0.95);
-  border-color: #a7f3d0;
+  background: rgba(209, 250, 229, 0.85);
+  border-color: #6ee7b7;
 }
 
 .topic-item.completed .topic-text {
