@@ -17,9 +17,11 @@ body {
 .app-wrapper {
   width: 100%;
   max-width: 540px;
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.72)),
+    url("bg.jpg") center / cover no-repeat;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 24px;
   padding: 26px 22px;
@@ -46,7 +48,7 @@ body {
 
 /* Progress Graph Card */
 .progress-card {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.9);
   border-radius: 18px;
   padding: 16px 18px;
   margin-bottom: 18px;
@@ -120,7 +122,7 @@ body {
   padding: 10px;
   border-radius: 12px;
   border: 1.5px solid #dcd3f2;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.92);
   font-size: 1.1rem;
   cursor: pointer;
 }
@@ -133,7 +135,7 @@ input[type="text"] {
   font-family: inherit;
   font-size: 0.9rem;
   color: #2d2a3e;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.92);
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
@@ -172,7 +174,7 @@ button:active {
 }
 
 .subject-card {
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.9);
   border-radius: 18px;
   padding: 16px;
   border: 1px solid #ece6f8;
@@ -253,7 +255,7 @@ button:active {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #faf8ff;
+  background: rgba(250, 248, 255, 0.95);
   padding: 9px 12px;
   border-radius: 11px;
   border: 1px solid #f0ebfa;
@@ -278,7 +280,7 @@ button:active {
 }
 
 .topic-item.completed {
-  background: #ecfdf5;
+  background: rgba(236, 253, 245, 0.95);
   border-color: #a7f3d0;
 }
 
